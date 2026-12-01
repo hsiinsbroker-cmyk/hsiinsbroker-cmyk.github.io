@@ -262,7 +262,8 @@ function kp(s){
 }
 function say(cls,h){var m=$('msg');m.className='nf-msg nf-'+cls;m.innerHTML=h;m.hidden=false;}
 function lineBtn(){return '<br><a class="nf-btn" target="_blank" rel="noopener" href="'+LINE+'">加入官方 LINE</a>';}
-function consultBtn(){return '<br><a class="nf-btn" href="'+CONSULT+'">預約個案諮詢</a>';}
+function consultBtn(ref){return '<br><a class="nf-btn" href="'+CONSULT+'"'+(ref?' data-ref="'+ref+'"':'')+'>預約個案諮詢</a>';}
+function getRef(){try{return sessionStorage.getItem('hsiibRef')==='noocc'?'noocc':'';}catch(e){return '';}}
 function post(data,ms){
   var ctl=window.AbortController?new AbortController():null;
   var t=setTimeout(function(){if(ctl)ctl.abort();},ms);
@@ -275,7 +276,7 @@ function post(data,ms){
 var go=$('go'),goText=go.textContent,busy=false,after=function(){};
 function start(label,note){busy=true;go.disabled=true;go.textContent=label;say('info',kp(note));}
 function stop(){busy=false;go.disabled=false;go.textContent=goText;after();}
-function fail(r){stop();say('err',kp((r&&r.msg)||'系統忙碌中，請稍後再試。')+(r&&r.consult?consultBtn():'')+(r&&r.line?lineBtn():''));}
+function fail(r){stop();say('err',kp((r&&r.msg)||'系統忙碌中，請稍後再試。')+(r&&r.consult?consultBtn(r.ref==='noocc'?'noocc':''):'')+(r&&r.line?lineBtn():''));}
 function lost(){stop();say('err',kp(UNSURE)+lineBtn());}
 function showDone(){var d=$('done');form.hidden=true;d.hidden=false;try{d.scrollIntoView({block:'center'});}catch(e){}}
 function send(data,ms,ok){
@@ -284,7 +285,11 @@ function send(data,ms,ok){
 }
 
 if(kind==='plan'){(function(){
-  var OCC=null,occState=0,st={age:null,kind:null};
+  var OCC=null,occState=0,st={age:null,kind:null},NOOCC='1701004';
+  form.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[data-ref]'):null;
+    if(a){try{sessionStorage.setItem('hsiibRef',a.getAttribute('data-ref'));}catch(x){}}
+  });
   function insAge(v){
     var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return NaN;
     var now=new Date(),t=[now.getFullYear(),now.getMonth()+1,now.getDate()],b=[Number(m[1]),Number(m[2]),Number(m[3])];
@@ -325,7 +330,8 @@ if(kind==='plan'){(function(){
     st.age=age;st.kind=null;
     if(isNaN(age)){h.className='nf-tip nf-warn';h.textContent='請確認出生日期。';}
     else if(age>35){h.className='nf-tip nf-warn';h.innerHTML=kp('保險年齡 '+age+' 歲。罐頭保單適用 0 至 35 歲，建議改用個案諮詢。')+consultBtn();}
-    else{st.kind=age<=15?'K':'A';h.className='nf-tip';h.innerHTML=kp('保險年齡 '+age+' 歲，適用'+(st.kind==='K'?'幼兒罐頭（0 至 15 歲）':'成人罐頭（16 至 35 歲）')+'。');}
+    else{st.kind=age<=14?'K':'A';h.className='nf-tip';h.innerHTML=kp('保險年齡 '+age+' 歲，適用'+(st.kind==='K'?'幼兒罐頭（0 至 14 歲）':'成人罐頭（15 至 35 歲）')+'。')
+      +(age===15?'<br>'+kp('意外險須滿 15 足歲後投保，建議諮詢保險經紀人為您說明。'):'');}
     h.hidden=!bv;
     $('occBox').hidden=st.kind!=='A';
     if(st.kind==='A')loadOcc();
@@ -340,6 +346,7 @@ if(kind==='plan'){(function(){
         oh.hidden=false;$('occRetry').addEventListener('click',function(){occState=0;oh.hidden=true;loadOcc();});
       }
       else if(!it){occOk=false;oh.hidden=true;}
+      else if(it[0]===NOOCC){occOk=false;oh.className='nf-tip nf-warn';oh.innerHTML=kp('職業為無業、待業時，保額上限依保險公司投保規則另有規定，建議改用個案諮詢。轉到個案諮詢時，會一併告知您選擇的職業類別。')+consultBtn('noocc');oh.hidden=false;}
       else if(it[2]>4){occOk=false;oh.className='nf-tip nf-warn';oh.innerHTML=kp('這個職業不適用罐頭保單，建議改用個案諮詢。')+consultBtn();oh.hidden=false;}
       else{oh.className='nf-tip';oh.innerHTML='職業等級：第 '+it[2]+' 類<br><span class="k">（以保險公司核保認定為準）</span>';oh.hidden=false;}
     }
@@ -367,7 +374,7 @@ if(kind==='consult'){
   form.addEventListener('submit',function(e){
     e.preventDefault();if(busy)return;
     var d={action:'consult',name:$('name').value.trim(),email:$('email').value.trim(),contact:$('contact').value.trim(),
-      age:$('age').value,policies:$('policies').value,budget:$('budget').value,cond:picked('cond'),topic:$('topic').value.trim()};
+      age:$('age').value,policies:$('policies').value,budget:$('budget').value,cond:picked('cond'),topic:$('topic').value.trim(),ref:getRef()};
     if(!d.name)return say('err','請填寫稱呼。');
     if(!EMAIL.test(d.email))return say('err','請填寫正確的電子郵件。');
     if(!d.age)return say('err','請選擇年齡區間。');
@@ -379,6 +386,7 @@ if(kind==='consult'){
     start('送出中…','正在送出，請不要關閉頁面。');
     send(d,60000,function(r){
       if(r.mailed===false)$('doneText').innerHTML=kp('確認信暫時無法寄出，但我已收到您的需求。')+'<br>'+kp('我瞭解需求後，會以 Email 或 LINE 回覆您。');
+      try{sessionStorage.removeItem('hsiibRef');}catch(e){}
       showDone();
     });
   });
