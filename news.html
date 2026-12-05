@@ -161,8 +161,34 @@ footer .copy{font-size:13px;color:#A9B6C6}
 .filters{max-width:880px;margin:20px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:10px}
 .filters select{flex:1 1 180px;font:inherit;font-size:15px;padding:9px 12px;border:1px solid #CFC6B5;border-radius:4px;background:#fff;color:#1F2A37}
 .empty{text-align:center;color:#6B6457}
+.srch{max-width:560px;margin:24px auto 0;padding:0 24px;position:relative}
+.srch input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px 12px 44px;border:1px solid #CFC6B5;border-radius:0;background:#fff;color:#1F2A37;-webkit-appearance:none}
+.warn+.srch{max-width:880px;margin-top:20px}
+.srch input:focus{outline:2px solid #D4A955;outline-offset:-1px;border-color:#D4A955}
+.srch svg{position:absolute;left:39px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#6B6457;fill:none;stroke-width:2}
 @media (max-width:700px){.lst-lead{padding-top:32px}.post{padding:20px}.post h2{font-size:20px}.warn{margin-top:32px}.lst{padding-bottom:64px}}
-</style><section class="hero"><div><span class="hic"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2H6M8 9h5M8 13h5M8 16h3"/></svg></span><h1>保險新聞</h1></div></section><section class="lst-lead"><p class="lead"><span class="k">保險時事與生活中的保<span class="nb">險故事，</span></span><br><span class="k">用白話整理給<span class="nb">您參考；</span></span><br><span class="k">每篇附資料來源與整<span class="nb">理日期。</span></span></p></section><div class="chips"><button type="button" class="on" data-v="">全部</button><button type="button" data-v="旅平險">旅平險</button><button type="button" data-v="保單效力">保單效力</button></div><section class="lst"><article class="post" data-t="保險時事|旅平險"><div class="meta"><span>2026-12-05</span><span class="lb">保險時事</span><span class="lb">旅平險</span></div><h2><a href="https://hsiib.blogspot.com/2026/12/travel-inconvenience-new-rules.html" target="_blank" rel="noopener"><span class="k">出國前看：</span><span class="k">旅遊不便險定額型最<span class="nb">多保兩張</span></span></a></h2><p><span class="k">今年 4 月起，</span><span class="k">班機延誤、行李延誤等定額給付型<span class="nb">不便險，</span></span><span class="k">同一段旅程最多兩張、同一家只<span class="nb">能一張。</span></span><span class="k">颱風滯留的交通住宿<span class="nb">怎麼算，</span></span><span class="k">出國前可以先做的<span class="nb">三件事。</span></span></p><a class="go" href="https://hsiib.blogspot.com/2026/12/travel-inconvenience-new-rules.html" target="_blank" rel="noopener">閱讀全文 →</a></article><article class="post" data-t="保險時事|保單效力"><div class="meta"><span>2026-12-04</span><span class="lb">保險時事</span><span class="lb">保單效力</span></div><h2><a href="https://hsiib.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener"><span class="k">保單第二年才保重<span class="nb">度癌症？</span></span><span class="k">金管會清查綜<span class="nb">合型保單</span></span></a></h2><p><span class="k">部分綜合型保單把重度癌症等項目設計成第二個保單年度才開<span class="nb">始給付，</span></span><span class="k">金管會已完成初<span class="nb">步清查。</span></span><span class="k">等待期是什麼、現在可以先做的<span class="nb">三件事。</span></span></p><a class="go" href="https://hsiib.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener">閱讀全文 →</a></article><p class="empty" hidden>這個分類還沒有文章。</p></section>
+</style><style>
+.chips button{border-radius:0;padding:7px 16px;letter-spacing:.04em}
+.nw{max-width:1080px;margin:0 auto;padding:32px 24px 96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.nw .post{padding:0;border:1px solid #E4DED2;border-top:0;gap:0;overflow:hidden;transition:box-shadow .2s}
+.nw .post:hover{box-shadow:0 6px 20px rgba(31,58,95,.12)}
+.nw .cv{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:16/7;background:#1F3A5F;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);color:#E9E3D6;padding:20px 24px;text-decoration:none}
+.nw .cv .kk{font-size:12.5px;letter-spacing:.18em;color:#C9BFA9}
+.nw .cv b{font-family:'Noto Serif TC',serif;font-weight:700;font-size:34px;color:#D4A955;letter-spacing:.06em;line-height:1.2}
+.nw .cv .dt{font-size:13px;color:#C9BFA9;border-top:1px solid rgba(212,169,85,.45);padding-top:8px}
+.nw .tx{padding:22px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.nw .tx .meta{font-size:12.5px}
+.nw .tx h2{font-size:21px}
+.nw .tx .go{margin-top:auto;padding-top:4px}
+.nw .post:first-child{grid-column:1/-1;flex-direction:row}
+.nw .post:first-child .cv{flex:0 0 42%;aspect-ratio:auto;min-height:260px;padding:28px 30px}
+.nw .post:first-child .cv b{font-size:44px}
+.nw .post:first-child .tx{padding:32px 36px;justify-content:center}
+.nw .post:first-child .tx h2{font-size:27px}
+.nw .post:first-child .hl{font-size:12.5px;font-weight:700;color:#fff;background:#B5482E;padding:1px 8px;letter-spacing:.1em}
+.nw .empty{grid-column:1/-1}
+@media (max-width:760px){.nw{grid-template-columns:1fr;gap:20px;padding:24px 16px 64px}.nw .post:first-child{flex-direction:column}.nw .post:first-child .cv{flex:none;min-height:0;aspect-ratio:16/7;padding:20px 24px}.nw .post:first-child .cv b,.nw .cv b{font-size:30px}.nw .tx,.nw .post:first-child .tx{padding:20px}.nw .tx h2,.nw .post:first-child .tx h2{font-size:20px}}
+</style><section class="hero"><div><span class="hic"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2H6M8 9h5M8 13h5M8 16h3"/></svg></span><h1>保險新聞</h1></div></section><section class="lst-lead"><p class="lead"><span class="k">保險時事與生活中的保<span class="nb">險故事，</span></span><br><span class="k">用白話整理給<span class="nb">您參考；</span></span><br><span class="k">每篇附資料來源與整<span class="nb">理日期。</span></span></p></section><div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="輸入關鍵字搜尋文章" aria-label="搜尋文章"></div><div class="chips"><button type="button" class="on" data-v="">全部</button><button type="button" data-v="旅平險">旅平險</button><button type="button" data-v="保單效力">保單效力</button></div><section class="nw"><article class="post" data-t="保險時事|旅平險"><a class="cv" href="https://hsiib.blogspot.com/2026/12/travel-inconvenience-new-rules.html" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="kk">保險時事</span><b>旅平險</b><span class="dt">2026.12.05</span></a><div class="tx"><div class="meta"><span class="hl">最新</span><span class="lb">保險時事</span><span class="lb">旅平險</span></div><h2><a href="https://hsiib.blogspot.com/2026/12/travel-inconvenience-new-rules.html" target="_blank" rel="noopener"><span class="k">出國前看：</span><span class="k">旅遊不便險定額型最<span class="nb">多保兩張</span></span></a></h2><p><span class="k">今年 4 月起，</span><span class="k">班機延誤、行李延誤等定額給付型<span class="nb">不便險，</span></span><span class="k">同一段旅程最多兩張、同一家只<span class="nb">能一張。</span></span><span class="k">颱風滯留的交通住宿<span class="nb">怎麼算，</span></span><span class="k">出國前可以先做的<span class="nb">三件事。</span></span></p><a class="go" href="https://hsiib.blogspot.com/2026/12/travel-inconvenience-new-rules.html" target="_blank" rel="noopener">閱讀全文 →</a></div></article><article class="post" data-t="保險時事|保單效力"><a class="cv" href="https://hsiib.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="kk">保險時事</span><b>保單效力</b><span class="dt">2026.12.04</span></a><div class="tx"><div class="meta"><span class="lb">保險時事</span><span class="lb">保單效力</span></div><h2><a href="https://hsiib.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener"><span class="k">保單第二年才保重<span class="nb">度癌症？</span></span><span class="k">金管會清查綜<span class="nb">合型保單</span></span></a></h2><p><span class="k">部分綜合型保單把重度癌症等項目設計成第二個保單年度才開<span class="nb">始給付，</span></span><span class="k">金管會已完成初<span class="nb">步清查。</span></span><span class="k">等待期是什麼、現在可以先做的<span class="nb">三件事。</span></span></p><a class="go" href="https://hsiib.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener">閱讀全文 →</a></div></article><p class="empty" hidden>找不到符合的文章。</p></section>
 </main>
 <footer><div class="in">
 <div class="name"><span class="k">保險浠思維｜</span><span class="k">你的保險經紀人 廖尹浠</span></div>
@@ -171,12 +197,12 @@ footer .copy{font-size:13px;color:#A9B6C6}
 <div class="law"><span class="k">本網站內容為保險經紀人整理<span class="nb">之說明，</span></span><span class="k">實際保障內<span class="nb">容與保費</span></span><span class="k">以保險公司條款</span><span class="k">及核保結果為準。</span></div>
 <div class="copy"><span class="nb">© hsiib.tw</span></div>
 </div></footer>
-<script>(function(){var ps=[].slice.call(document.querySelectorAll('.post'));
-function show(f){var n=0;ps.forEach(function(p){var ok=f(p);p.hidden=!ok;if(ok)n++;});var e=document.querySelector('.empty');if(e)e.hidden=n>0;}
-var cs=[].slice.call(document.querySelectorAll('.chips button'));
-cs.forEach(function(b){b.addEventListener('click',function(){cs.forEach(function(x){x.classList.toggle('on',x===b);});var v=b.getAttribute('data-v');
-show(function(p){return !v||p.getAttribute('data-t').split('|').indexOf(v)>=0;});});});
-var ss=[].slice.call(document.querySelectorAll('.filters select'));
-ss.forEach(function(s){s.addEventListener('change',function(){show(function(p){return ss.every(function(x){return !x.value||p.getAttribute('data-'+x.name)===x.value;});});});});})();</script>
+<script>(function(){var ps=[].slice.call(document.querySelectorAll('.post')),q=document.querySelector('.srch input'),v='';
+var cs=[].slice.call(document.querySelectorAll('.chips button')),ss=[].slice.call(document.querySelectorAll('.filters select'));
+function run(){var w=(q?q.value:'').trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;
+ps.forEach(function(p){var t=p.textContent.toLowerCase(),ok=(!v||(p.getAttribute('data-t')||'').split('|').indexOf(v)>=0)&&ss.every(function(x){return !x.value||p.getAttribute('data-'+x.name)===x.value;})&&w.every(function(x){return t.indexOf(x)>=0;});p.hidden=!ok;if(ok)n++;});
+var e=document.querySelector('.empty');if(e)e.hidden=n>0;}
+cs.forEach(function(b){b.addEventListener('click',function(){cs.forEach(function(x){x.classList.toggle('on',x===b);});v=b.getAttribute('data-v');run();});});
+ss.forEach(function(x){x.addEventListener('change',run);});if(q)q.addEventListener('input',run);})();</script>
 </body>
 </html>
