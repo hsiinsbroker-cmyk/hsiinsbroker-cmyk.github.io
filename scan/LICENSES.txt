@@ -1,0 +1,5 @@
+本資料夾的第三方程式庫（上傳頁 /upload 使用）：
+
+opencv.js  — OpenCV 4.10（@techstark/opencv-js 4.10.0-release.1），Apache License 2.0，https://opencv.org/license/
+jscanify.js — jscanify 1.4.x，MIT License，(c) ColonelParrot and other contributors，https://github.com/ColonelParrot/jscanify
+pdf-lib.min.js — pdf-lib 1.17.1，MIT License，(c) 2019 Andrew Dillon，https://github.com/Hopding/pdf-lib
