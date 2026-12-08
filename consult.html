@@ -152,7 +152,7 @@ footer .copy{font-size:13px;color:#A9B6C6}
 <section class="in c3"><style>
 .nf{margin:0 auto;font-size:16px;color:#1F2A37;text-align:left;max-width:880px}
 .nf-plan{max-width:640px}
-.nf input[type=text],.nf input[type=email],.nf input[type=date],.nf select,.nf textarea{width:100%;font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid #CFC6B5;border-radius:4px;background:#fff;color:#1F2A37}
+.nf input[type=text],.nf input[type=email],.nf input[type=tel],.nf input[type=date],.nf select,.nf textarea{width:100%;font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid #CFC6B5;border-radius:4px;background:#fff;color:#1F2A37}
 .nf input[type=date]{display:block;min-width:0;max-width:100%;min-height:50px;-webkit-appearance:none;appearance:none}
 .nf input[type=date]::-webkit-date-and-time-value{text-align:left}
 .nf textarea{resize:vertical;min-height:110px}
@@ -210,6 +210,15 @@ button.nf-link{font:inherit;background:none;border:0;padding:0;color:#1F3A5F;tex
 .nf-line .t{font-weight:700;color:#1F3A5F}
 .nf-line .s{font-size:14px;color:#4A5260}
 .nf-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+h4.nf-sec{margin:4px 0 -8px;font-family:'Noto Serif TC',serif;font-size:19px;color:#1F3A5F;border-left:3px solid #D4A955;padding-left:10px}
+.nf-fam{border:1px solid #E4DED2;border-radius:4px;padding:16px;background:#FBFAF7;display:flex;flex-direction:column;gap:14px}
+.nf-fam-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#1F3A5F;font-size:15px}
+.nf-fam-h small{font-weight:400;color:#6B6457;font-size:13px;margin-left:8px}
+button.nf-x{font:inherit;font-size:14px;background:none;border:1px solid #CFC6B5;border-radius:4px;padding:6px 12px;color:#8A2C20;cursor:pointer}
+button.nf-add{font:inherit;font-weight:700;font-size:15px;background:#fff;color:#1F3A5F;border:1.5px dashed #1F3A5F;border-radius:4px;padding:12px;cursor:pointer}
+button.nf-add:disabled{color:#6B6457;border-color:#CFC6B5;cursor:not-allowed}
+.nf-check{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:400;cursor:pointer}
+.nf-check input{width:18px;height:18px;flex:none;accent-color:#1F3A5F;margin-top:4px}
 @media (max-width:520px){.nf-card{padding:24px 18px}.nf-plan .nf-card{padding:22px 16px}.nf-go{align-self:stretch}.nf-pick{padding:12px}}
 </style>
 <div class="nf">
@@ -398,24 +407,63 @@ if(kind==='consult'){
 
 if(kind==='travel'){
   (function(){
-    var t=new Date(),p=function(n){return (n<10?'0':'')+n;};
-    $('depart').min=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
-    Array.prototype.forEach.call(form.querySelectorAll('input[name=card]'),function(r){
-      r.addEventListener('change',function(){$('govnote').hidden=picked('card')!=='gov';});
+    var MAXF=9,RELS=["配偶", "子女", "父母", "兄弟姊妹", "祖孫", "其他親屬"],fl=$('famlist'),tpl=$('famtpl');
+    var t=new Date(),p=function(n){return (n<10?'0':'')+n;},today=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
+    $('depart').min=today;$('birth').max=today;
+    function card(){return picked('card');}
+    function sync(){var g=card()==='gov';$('govnote').hidden=!g;$('govbox').hidden=!g;$('zipbox').hidden=!g;}
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=card]'),function(r){r.addEventListener('change',sync);});
+    function rows(){return Array.prototype.slice.call(fl.querySelectorAll('.nf-fam'));}
+    function renum(){rows().forEach(function(r,i){r.querySelector('.nf-no').textContent=i+1;r.querySelector('.nf-row').textContent=i+2;});$('famadd').disabled=rows().length>=MAXF;}
+    $('famadd').addEventListener('click',function(){
+      if(rows().length>=MAXF)return;
+      var n=document.importNode(tpl.content,true),row=n.querySelector('.nf-fam');
+      row.querySelector('[data-k=birth]').max=today;
+      row.querySelector('.nf-x').addEventListener('click',function(){row.remove();renum();});
+      fl.appendChild(n);renum();row.querySelector('[data-k=name]').focus();
+    });
+    renum();
+    function idOk(s,arc){
+      s=String(s||'').toUpperCase();
+      if(arc&&/^[A-Z][A-D]\d{8}$/.test(s))return true;
+      if(!(arc?/^[A-Z][1289]\d{8}$/:/^[A-Z][12]\d{8}$/).test(s))return false;
+      var c='ABCDEFGHJKLMNPQRSTUVXYWZIO'.indexOf(s[0])+10,sum=Math.floor(c/10)+(c%10)*9;
+      for(var i=1;i<9;i++)sum+=Number(s[i])*(9-i);
+      return (sum+Number(s[9]))%10===0;
+    }
+    function v(id){return $(id).value.trim();}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();if(busy)return;
+      var d={action:'travel',card:card(),name:v('name'),pid:v('pid').toUpperCase(),birth:$('birth').value,job:v('job'),
+        mobile:v('mobile').replace(/[\s-]/g,''),zip:v('zip'),org:v('org'),title:v('title'),addr:v('addr'),
+        email:v('email'),email2:v('email2'),epolicy:$('epolicy').checked?'1':'',depart:$('depart').value,topic:v('topic')};
+      if(!d.card)return say('err','請選擇申辦卡別。');
+      if(!d.name)return say('err','請填寫要保人姓名。');
+      if(!idOk(d.pid,false))return say('err',kp('要保人身分證字號不正確，請再確認。'));
+      if(!d.birth)return say('err','請填寫要保人出生日期。');
+      if(!d.job)return say('err','請填寫要保人職業。');
+      if(d.card==='gov'&&!d.org)return say('err',kp('請填寫服務機關（退休人員填退休前的服務機關）。'));
+      if(!/^09\d{8}$/.test(d.mobile))return say('err',kp('手機號碼請填 09 開頭的 10 碼。'));
+      if(!d.addr)return say('err','請填寫通訊地址。');
+      if(!EMAIL.test(d.email))return say('err','請填寫正確的電子郵件。');
+      if(d.email.toLowerCase()!==d.email2.toLowerCase())return say('err',kp('兩次輸入的電子郵件不一樣，請再確認。'));
+      var fam=[],seen={};seen[d.pid]=1;
+      for(var i=0,rs=rows();i<rs.length;i++){
+        var g=function(k){return rs[i].querySelector('[data-k='+k+']').value.trim();},n='第 '+(i+1)+' 位家人';
+        var f={name:g('name'),rel:g('rel'),birth:g('birth'),pid:g('pid').toUpperCase()};
+        if(!f.name)return say('err','請填寫'+n+'的姓名。');
+        if(RELS.indexOf(f.rel)<0)return say('err','請選擇'+n+'與您的關係。');
+        if(!f.birth)return say('err','請填寫'+n+'的出生日期。');
+        if(!idOk(f.pid,true))return say('err',kp(n+'的身分證字號（或居留證號）不正確，請再確認。'));
+        if(seen[f.pid])return say('err',kp(n+'的身分證字號與前面重複，請再確認。'));
+        seen[f.pid]=1;fam.push(f);
+      }
+      d.fam=JSON.stringify(fam);
+      if(!$('agree').checked)return say('err',kp('請先勾選同意個人資料蒐集告知。'));
+      start('送出中…','正在送出，請不要關閉頁面。');
+      send(d,60000,function(){showDone();});
     });
   })();
-  form.addEventListener('submit',function(e){
-    e.preventDefault();if(busy)return;
-    var d={action:'travel',name:$('name').value.trim(),email:$('email').value.trim(),card:picked('card'),family:$('family').value,
-      depart:$('depart').value,topic:$('topic').value.trim()};
-    if(!d.name)return say('err','請填寫稱呼。');
-    if(!EMAIL.test(d.email))return say('err','請填寫正確的電子郵件。');
-    if(!d.card)return say('err','請選擇申辦卡別。');
-    if(d.family==='')return say('err',kp('請選擇預計列名的家人人數。'));
-    if(!$('agree').checked)return say('err',kp('請先勾選同意個人資料蒐集告知。'));
-    start('寄送中…','正在寄送申辦文件，大約需要十幾秒，請不要關閉頁面。');
-    send(d,90000,function(){showDone();});
-  });
 }
 })();
 </script>

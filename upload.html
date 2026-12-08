@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上傳申辦文件｜保險浠思維</title>
+<meta name="description" content="上傳簽好的旅平卡申辦文件。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F7F5F0;color:#1F2A37;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.75;text-wrap:pretty}
+a{color:#1F3A5F}a:hover{color:#B8893B}
+.k{display:inline-block;max-width:100%;overflow-wrap:anywhere}.nb{white-space:nowrap}
+.serif{font-family:'Noto Serif TC',serif}
+.in{max-width:1160px;margin:0 auto;padding-left:24px;padding-right:24px}
+header{background:#fff;border-bottom:1px solid #E4DED2}
+header .in{padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand b{font-family:'Noto Serif TC',serif;font-weight:700;font-size:24px;color:#1F3A5F}
+.brand span{font-size:13px;color:#6B6457}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
+nav a{text-decoration:none;color:#3A4555;white-space:nowrap}
+nav a.on{color:#1F3A5F;font-weight:700;border-bottom:2px solid #B8893B}
+.hero{background:#1F3A5F;color:#fff}
+.hero>div{max-width:880px;margin:0 auto;padding:72px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero.big>div{padding:104px 24px 112px;gap:20px}
+.hero i{width:48px;height:2px;background:#D4A955}
+.hero h1{margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:44px;line-height:1.3}
+.hero.big h1{font-size:60px}
+.hero .who{margin:0;font-size:15px;letter-spacing:.2em;color:#D4A955}
+.hero .tag{margin:0;font-family:'Noto Serif TC',serif;font-size:26px;color:#E8EDF3}
+.hero .sub{margin:0;font-size:17px;color:#C9D3DF}
+.hero.big .sub{margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:24px}
+.cta a{text-decoration:none;border-radius:4px}
+.gold{background:#D4A955;color:#1F2A37;font-weight:700;padding:14px 32px}
+.ghost{border:1px solid #fff;color:#fff;padding:13px 32px}
+.gold:hover{color:#1F2A37}.ghost:hover{color:#fff}
+h2.t{margin:0 0 48px;text-align:center;font-family:'Noto Serif TC',serif;font-size:34px;color:#1F3A5F}
+.row{display:flex;flex-wrap:wrap;gap:24px}
+.why{flex:1 1 320px;background:#fff;border:1px solid #E4DED2;border-top:3px solid #1F3A5F;padding:28px}
+.why .n{font-family:'Noto Serif TC',serif;font-size:28px;color:#9A7230}
+.why h3{margin:8px 0;font-size:19px;color:#1F3A5F}
+.why p{margin:0;font-size:15px;color:#4A5260}
+.about{background:#fff;border-top:1px solid #E4DED2;border-bottom:1px solid #E4DED2}
+.about .in{padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:56px}
+.about .l{flex:1 1 300px}.about h2{margin:0 0 32px;font-family:'Noto Serif TC',serif;font-size:34px;color:#1F3A5F}
+.about dl{margin:0;display:flex;flex-direction:column;gap:16px;font-size:15px}
+.about dl div{border-top:1px solid #1F3A5F;padding-top:10px}
+.about dt{font-weight:700;color:#9A7230}.about dd{margin:0;color:#1F2A37}
+.about .r{flex:2 1 480px;font-size:17px;color:#3A4555;display:flex;flex-direction:column;gap:20px}
+.about .r p{margin:0}
+.quote{background:#F7F5F0;border-left:4px solid #D4A955;padding:20px 28px;display:flex;flex-direction:column;gap:6px}
+.quote p{margin:0}
+.quote .s{font-size:15px;color:#6B6457}
+.quote .q{font-family:'Noto Serif TC',serif;font-size:24px;line-height:1.6;font-weight:700;color:#1F3A5F}
+.entry{flex:1 1 320px;background:#fff;border:1px solid #E4DED2;padding:32px;display:flex;flex-direction:column;gap:12px}
+.entry h3{margin:0;font-size:21px;color:#1F3A5F}
+.entry p{margin:0;font-size:15px;color:#4A5260;flex-grow:1}
+.entry.soon{background:#EFEBE3;border:1px dashed #CFC6B5}
+.entry.soon h3,.entry.soon p{color:#5A6270}
+.btn{display:inline-block;align-self:flex-start;text-decoration:none;background:#1F3A5F;color:#fff;padding:12px 24px;border-radius:4px;font-weight:500}
+.btn:hover{color:#fff;background:#16293F}
+.btn.line{background:#fff;color:#1F3A5F;border:1px solid #1F3A5F}
+.btn.line:hover{background:#EFEBE3;color:#1F3A5F}
+.card{flex:1 1 440px;background:#fff;border:1px solid #E4DED2;border-top:3px solid #1F3A5F;padding:32px}
+.card h2{margin:0 0 16px;font-family:'Noto Serif TC',serif;font-size:24px;color:#1F3A5F}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#3A4555}
+.card ul li,.note li{position:relative;padding-left:18px}
+.card ul li::before,.note li::before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:currentColor}
+.card p{margin:0 0 16px;font-size:15px;color:#3A4555}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:15px;color:#3A4555}
+.steps li{display:flex;gap:14px}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:#1F3A5F;color:#fff;font-size:14px;font-weight:400;display:flex;align-items:center;justify-content:center}
+.note{margin:0;list-style:none;padding:20px 24px;background:#EFEBE3;font-size:14px;color:#4A5260;display:flex;flex-direction:column;gap:4px}
+.lead{margin:0;font-size:17px;color:#3A4555}
+.formbox{position:relative;background:#fff;border:1px solid #E4DED2;overflow:hidden}
+.formbox iframe{display:block;width:100%;border:0}
+.loading{position:absolute;left:0;right:0;top:0;padding:56px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#3A4555;background:#fff}
+.loading b{font-family:'Noto Serif TC',serif;font-size:20px;color:#1F3A5F}
+.loading i{width:48px;height:2px;background:#D4A955}
+.loading .slow{font-size:14px;color:#6B6457}
+.alt{margin:16px 0 0;font-size:14px;color:#6B6457;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.teaser{max-width:720px;margin:0 auto;background:#fff;border:1px solid #E4DED2;border-top:3px solid #1F3A5F;padding:48px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.teaser p{margin:0;font-size:17px;color:#3A4555}
+.teaser .soon{font-size:15px;color:#6B6457;background:#EFEBE3;padding:6px 16px;border-radius:4px}
+footer{background:#16293F;color:#C9D3DF}
+footer .in{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+footer .name{font-family:'Noto Serif TC',serif;font-size:18px;color:#fff}
+footer a{color:#fff}
+footer .law{margin-top:12px;padding-top:16px;border-top:1px solid #2E4560;font-size:13px;color:#A9B6C6}
+footer .copy{font-size:13px;color:#A9B6C6}
+.s1{padding-top:96px;padding-bottom:72px}.s2{padding-top:88px;padding-bottom:104px}
+.c1{padding-top:72px;padding-bottom:24px}.c2{padding-bottom:24px}.c3{padding-top:48px;padding-bottom:96px}
+.t1{padding-top:88px;padding-bottom:112px}
+@media (max-width:700px){
+ header .in{justify-content:center;padding-top:14px;padding-bottom:12px;gap:8px}
+ .brand{width:100%;justify-content:center}
+ nav{justify-content:center;gap:6px 18px}
+ .hero>div{padding:56px 20px}.hero.big>div{padding:72px 20px 80px}
+ .hero h1{font-size:32px}.hero.big h1{font-size:44px}.hero .tag{font-size:22px}
+ .hero .who{font-size:13px;letter-spacing:.12em}
+ h2.t,.about h2{font-size:28px;margin-bottom:28px}
+ .s1{padding-top:56px;padding-bottom:48px}.s2{padding-top:56px;padding-bottom:64px}
+ .about .in{padding-top:56px;padding-bottom:56px;gap:36px}
+ .about .r{font-size:16px}.quote{padding:18px 20px}.quote .q{font-size:20px}
+ .c1{padding-top:40px}.c3{padding-top:32px;padding-bottom:56px}.t1{padding-top:48px;padding-bottom:64px}
+ .card,.entry,.why{padding:24px 20px}.teaser{padding:36px 20px}
+ .in{padding-left:16px;padding-right:16px}
+ .cta a{width:100%;max-width:320px;text-align:center}
+ .lead{font-size:16px}
+}
+.hero .hic{width:64px;height:64px;border-radius:50%;border:1px solid #D4A955;color:#D4A955;display:flex;align-items:center;justify-content:center}
+.hero .hic .ic{width:30px;height:30px}
+.badge{flex:none;width:48px;height:48px;border-radius:50%;background:#1F3A5F;color:#D4A955;display:flex;align-items:center;justify-content:center}
+.why .top{display:flex;align-items:center;justify-content:space-between}
+.why .top .badge{width:44px;height:44px;background:#F7F5F0;color:#1F3A5F;border:1px solid #E4DED2}
+.card h2 .ic{display:inline-block;vertical-align:-3px;margin-right:10px;color:#9A7230}
+@media (max-width:700px){.hero .hic{width:56px;height:56px}.hero .hic .ic{width:26px;height:26px}}
+.up{padding-top:40px;padding-bottom:72px;max-width:720px;display:flex;flex-direction:column;gap:20px}
+.up-card{background:#fff;border:1px solid #E4DED2;border-top:3px solid #1F3A5F;border-radius:4px;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.up-h{margin:0;font-family:'Noto Serif TC',serif;font-size:21px;color:#1F3A5F}.up-h small{font-family:'Noto Sans TC',sans-serif;font-size:14px;color:#6B6457;font-weight:400}
+.up-ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.up-btns{display:flex;flex-wrap:wrap;gap:10px}
+.up-go{display:inline-block;text-align:center;font:inherit;font-weight:700;font-size:16px;background:#1F3A5F;color:#fff;border:1.5px solid #1F3A5F;border-radius:4px;padding:13px 24px;cursor:pointer;flex:1 1 200px}
+.up-go.up-s{background:#fff;color:#1F3A5F}
+.up-go:disabled{background:#D9D4C8;border-color:#D9D4C8;color:#6B6457;cursor:not-allowed}
+.up-hint{margin:0;font-size:14px;color:#6B6457}
+.up-note{margin:0;font-size:13px;color:#6B6457}
+.up-stage{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.up-stage canvas{width:100%;display:block;border-radius:4px}
+.up-h1{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(212,169,85,.3);border:3px solid #D4A955;touch-action:none}
+.up-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.up-pg{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#4A5260;text-align:center}
+.up-pg .im{background:#F7F5F0;border:1px solid #E4DED2;aspect-ratio:1/1.2;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.up-pg img{max-width:100%;max-height:100%;box-shadow:0 1px 3px rgba(0,0,0,.15);background:#fff}
+.up-pg .pdf{font-weight:700;color:#1F3A5F;padding:10px}
+.up-pg .bt{display:flex;gap:4px;justify-content:center}
+.up-pg button{font:inherit;font-size:13px;background:#fff;border:1px solid #CFC6B5;border-radius:4px;padding:4px 8px;cursor:pointer;color:#1F3A5F}
+.up-pg button.del{color:#8A2C20}
+.up-msg{border-top-color:#D4A955}.up-err{background:#FBECE9;color:#8A2C20;border-top-color:#8A2C20}
+.up-done{border-top-color:#D4A955;text-align:center;align-items:center}
+.up-done p{margin:0}
+@media (max-width:520px){.up-card{padding:20px 16px}.up-go{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="brand" href="/"><b>保險浠思維</b><span>你的保險經紀人</span></a>
+<nav><a href="/">首頁</a><a href="/news">保險新聞</a><a href="/claims">理賠閱覽室</a><a href="/plan">索取罐頭保單</a><a href="/travel">旅平險</a><a href="/consult">個案諮詢</a></nav>
+</div></header>
+<main>
+<section class="hero"><div><h1><span class="k">上傳簽好的</span><span class="k">申辦文件</span></h1><p class="sub"><span class="k">新快樂旅平卡+｜</span><span class="k">手機拍照自動裁切拉正，</span><span class="k">合併成一份 PDF 傳給我。</span></p></div></section>
+<section class="in up">
+<div class="up-card" id="up-who" hidden></div>
+<div class="up-card up-msg up-err" id="up-bad" hidden></div>
+<div id="up-main" hidden>
+<div class="up-card">
+<h2 class="up-h">怎麼拍</h2>
+<ol class="up-ol">
+<li><span class="k">文件平放在深色桌面，</span><span class="k">整頁入鏡、光線充足。</span></li>
+<li><span class="k">一頁拍一張，</span><span class="k">照順序拍：要保書第 1 至 4 頁、</span><span class="k">書面分析報告書，</span><span class="k">共 5 頁。</span></li>
+<li><span class="k">系統會自動找出紙張四個角並拉正；</span><span class="k">角落不準時，</span><span class="k">拖曳黃色圓點調整。</span></li>
+</ol>
+<div class="up-btns">
+<label class="up-go" for="up-cam">拍照</label><input id="up-cam" type="file" accept="image/*" capture="environment" hidden>
+<label class="up-go up-s" for="up-pick">選擇照片或 PDF</label><input id="up-pick" type="file" accept="image/*,application/pdf" multiple hidden>
+</div>
+<p class="up-hint"><span class="k">已經用手機內建的掃描功能</span><span class="k">存成 PDF 的話，</span><span class="k">按「選擇照片或 PDF」上傳即可。</span></p>
+</div>
+<div class="up-card" id="up-edit" hidden>
+<h2 class="up-h">確認紙張範圍</h2>
+<p class="up-hint" id="up-edhint"></p>
+<div class="up-stage" id="up-stage"><canvas id="up-cv"></canvas></div>
+<div class="up-btns"><button class="up-go" type="button" id="up-ok">這一頁確定</button><button class="up-go up-s" type="button" id="up-full">不裁切，用整張照片</button><button class="up-go up-s" type="button" id="up-cancel">取消這張</button></div>
+</div>
+<div class="up-card" id="up-list" hidden>
+<h2 class="up-h">已加入的頁面 <small id="up-count"></small></h2>
+<div class="up-pages" id="up-pages"></div>
+<button class="up-go" type="button" id="up-send">完成，合併成 PDF 送出</button>
+</div>
+<div class="up-card up-msg" id="up-msg" role="status" hidden></div>
+<p class="up-note"><span class="k">照片在您的手機上處理，</span><span class="k">按送出後才傳給保險經紀人，</span><span class="k">用於辦理投保並存放在保險經紀人的雲端硬碟。</span><span class="k">上傳有問題時，</span><span class="k">可以直接回覆申辦文件那封信附上檔案，</span><span class="k">或加入官方 LINE <a href="https://line.me/R/ti/p/@356cgufo" target="_blank" rel="noopener">@356cgufo</a>。</span></p>
+</div>
+<div class="up-card up-done" id="up-done" hidden><h2 class="up-h">已收到，謝謝您</h2><p><span class="k">確認信已寄到您的信箱。</span><span class="k">我核對後會為您送件，</span><span class="k">需要補件時再與您聯繫。</span></p></div>
+</section>
+</main>
+<footer><div class="in">
+<div class="name"><span class="k">保險浠思維｜</span><span class="k">你的保險經紀人 廖尹浠</span></div>
+<div><span class="k">執業證號：</span><span class="k">人身保險經紀人 <span class="nb">111-ELBL000168</span>｜</span><span class="k">財產保險經紀人 <span class="nb">111-ELBP000199</span></span></div>
+<div><span class="k">聯絡信箱：<span class="nb">hsiinsbroker@gmail.com</span>｜</span><span class="k">官方 LINE：<a href="https://line.me/R/ti/p/@356cgufo" target="_blank" rel="noopener">@356cgufo</a></span></div>
+<div class="law"><span class="k">本網站內容為保險經紀人整理<span class="nb">之說明，</span></span><span class="k">實際保障內<span class="nb">容與保費</span></span><span class="k">以保險公司條款</span><span class="k">及核保結果為準。</span></div>
+<div class="copy"><span class="nb">© hsiib.tw</span></div>
+</div></footer>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbx2XgPk2s9HE_t-WE---PjM0-KyDlWMMfWJyV_oPn67dkhJPnHDkpRmjKYKtIzsZv9evw/exec",MAXB=20*1024*1024,A4=[595.28,841.89];
+function $(id){return document.getElementById('up-'+id);}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+var m=/[#&]t=([0-9a-f]{40})/.exec(location.hash),T=m?m[1]:'';
+var pages=[],busy=false,cur=null;
+function show(id,html,cls){var e=$(id);if(html!=null)e.innerHTML=html;if(cls!=null)e.className='up-card up-msg'+(cls?' up-'+cls:'');e.hidden=false;}
+function msg(html,cls){show('msg',html,cls||'');}
+function post(d,ms){
+  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},ms);
+  var o={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),redirect:'follow',credentials:'omit'};
+  if(ctl)o.signal=ctl.signal;
+  return fetch(API,o).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('http');return r.json();},function(e){clearTimeout(t);throw e;});
+}
+function lib(src,test){return new Promise(function(ok,no){if(test())return ok();var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){test()?ok():no(new Error('load'));};s.onerror=function(){no(new Error('load'));};document.head.appendChild(s);});}
+var cvP=null;
+function cvReady(){ // OpenCV 約 3.7MB，第一次拍照時才載入；載入失敗就只能手動調整四角
+  if(!cvP)cvP=lib('/scan/opencv.js',function(){return !!window.cv;}).then(function(){return new Promise(function(ok){
+    if(window.cv.Mat)return ok(window.cv);window.cv.then(function(mod){delete mod.then;window.cv=mod;ok(mod);});});
+  }).then(function(){return lib('/scan/jscanify.js',function(){return !!window.jscanify;});}).then(function(){return window.cv;});
+  return cvP;
+}
+function pdfLib(){return lib('/scan/pdf-lib.min.js',function(){return !!window.PDFLib;}).then(function(){return window.PDFLib;});}
+if(!T){show('bad','這個網址少了上傳代碼。請從申辦文件那封信裡的「上傳簽好的文件」按鈕開啟；也可以直接回覆那封信附上檔案。');return;}
+msg('確認上傳連結中…','');
+post({action:'tcheck',t:T},30000).then(function(r){
+  $('msg').hidden=true;
+  if(!r||r.ok!==true){show('bad',esc((r&&r.msg)||'這個上傳連結無效。'));return;}
+  show('who','<p style="margin:0"><b>'+esc(r.who)+'</b> 的申辦文件｜'+esc(r.card)+'</p>'+(r.n?'<p class="up-hint">這個連結已上傳過 '+r.n+' 次；再上傳會一併寄給我。</p>':''));
+  $('main').hidden=false;cvReady().catch(function(){});
+}).catch(function(){msg('網路連線不穩，無法確認上傳連結，請重新整理頁面再試。','err');});
+
+/* 讀照片：縮到長邊 2400px（手機記憶體），保留 EXIF 方向 */
+function loadImg(file){
+  return (window.createImageBitmap?createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return createImageBitmap(file);}):Promise.reject()).catch(function(){
+    return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=u;});
+  }).then(function(im){
+    var k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c;
+  });
+}
+function detect(c){
+  var W=c.width,H=c.height,def=[[.04,.04],[.96,.04],[.96,.96],[.04,.96]].map(function(p){return {x:p[0]*W,y:p[1]*H};});
+  try{
+    var cv=window.cv;if(!cv||!cv.Mat||!window.jscanify)return {p:def,auto:false};
+    var k=Math.min(1,1000/Math.max(W,H)),s=document.createElement('canvas');s.width=Math.round(W*k);s.height=Math.round(H*k);
+    s.getContext('2d').drawImage(c,0,0,s.width,s.height);
+    var mat=cv.imread(s),sc=new jscanify(),ct=sc.findPaperContour(mat),p=null;
+    if(ct&&cv.contourArea(ct)>s.width*s.height*0.15){var q=sc.getCornerPoints(ct);p=[q.topLeftCorner,q.topRightCorner,q.bottomRightCorner,q.bottomLeftCorner];}
+    mat.delete();
+    if(p&&p.every(Boolean))return {p:p.map(function(o){return {x:o.x/k,y:o.y/k};}),auto:true};
+  }catch(e){}
+  return {p:def,auto:false};
+}
+function draw(){
+  var c=$('cv'),g=c.getContext('2d'),src=cur.c,P=cur.p;c.width=src.width;c.height=src.height;g.drawImage(src,0,0);
+  g.fillStyle='rgba(31,58,95,.38)';g.beginPath();g.rect(0,0,c.width,c.height);g.moveTo(P[0].x,P[0].y);[3,2,1,0].forEach(function(i){g.lineTo(P[i].x,P[i].y);});g.fill('evenodd');
+  g.strokeStyle='#D4A955';g.lineWidth=Math.max(3,c.width/180);g.beginPath();P.forEach(function(p,i){i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y);});g.closePath();g.stroke();
+  var sc=c.clientWidth/c.width;
+  Array.prototype.forEach.call(document.querySelectorAll('.up-h1'),function(h,i){h.style.left=P[i].x*sc+'px';h.style.top=P[i].y*sc+'px';});
+}
+function handles(){
+  Array.prototype.forEach.call(document.querySelectorAll('.up-h1'),function(h){h.remove();});
+  var c=$('cv');
+  cur.p.forEach(function(_,i){
+    var h=document.createElement('div');h.className='up-h1';$('stage').appendChild(h);
+    h.addEventListener('pointerdown',function(ev){ev.preventDefault();h.setPointerCapture(ev.pointerId);
+      var mv=function(e){var r=c.getBoundingClientRect(),sc=c.width/r.width;
+        cur.p[i]={x:Math.max(0,Math.min(c.width,(e.clientX-r.left)*sc)),y:Math.max(0,Math.min(c.height,(e.clientY-r.top)*sc))};draw();};
+      var up=function(){h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);};
+      h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);});
+  });
+  draw();
+}
+var queue=[];
+function next(){
+  if(cur||!queue.length)return;
+  var f=queue.shift();
+  if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){addPdf(f).then(next);return;}
+  msg('處理照片中…','');
+  Promise.all([loadImg(f),cvReady().catch(function(){return null;})]).then(function(a){
+    var d=detect(a[0]);cur={c:a[0],p:d.p};$('msg').hidden=true;
+    $('edhint').innerHTML=d.auto?'已自動找到紙張四個角，確認後按「這一頁確定」；不準的話拖曳黃色圓點調整。':'沒有自動找到紙張邊緣，請拖曳四個黃色圓點對準紙張四角；或直接用整張照片。';
+    $('edit').hidden=false;handles();try{$('edit').scrollIntoView({block:'start'});}catch(e){}
+  }).catch(function(){msg('這張照片讀取失敗，請重新拍攝。','err');cur=null;next();});
+}
+function pick(e){Array.prototype.push.apply(queue,e.target.files||[]);e.target.value='';next();}
+$('cam').addEventListener('change',pick);$('pick').addEventListener('change',pick);
+window.addEventListener('resize',function(){if(cur)draw();});
+function finish(out){pages.push(out);render();$('edit').hidden=true;cur=null;
+  msg('第 '+pages.length+' 頁已加入。'+(queue.length?'':'繼續拍下一頁，或按「完成，合併成 PDF 送出」。'),'');next();}
+/* 拉正：依四角長短邊決定直式或橫式 A4（150dpi），再去陰影讓底色變白 */
+function warp(full){
+  var c=cur.c,P=full?[{x:0,y:0},{x:c.width,y:0},{x:c.width,y:c.height},{x:0,y:c.height}]:cur.p;
+  var d=function(a,b){return Math.hypot(a.x-b.x,a.y-b.y);},w=(d(P[0],P[1])+d(P[3],P[2]))/2,h=(d(P[0],P[3])+d(P[1],P[2]))/2;
+  var land=w>h,W=land?1754:1240,H=land?1240:1754,cv=window.cv,o=document.createElement('canvas');
+  if(cv&&cv.Mat){
+    var src=cv.imread(c),dst=new cv.Mat(),a=cv.matFromArray(4,1,cv.CV_32FC2,[P[0].x,P[0].y,P[1].x,P[1].y,P[2].x,P[2].y,P[3].x,P[3].y]),
+      b=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,W,0,W,H,0,H]),M=cv.getPerspectiveTransform(a,b);
+    cv.warpPerspective(src,dst,M,new cv.Size(W,H),cv.INTER_LINEAR,cv.BORDER_REPLICATE);
+    cv.cvtColor(dst,dst,cv.COLOR_RGBA2RGB);
+    var ch=new cv.MatVector(),res=new cv.MatVector(),ker=cv.Mat.ones(9,9,cv.CV_8U);cv.split(dst,ch);
+    for(var i=0;i<3;i++){var x=ch.get(i),bg=new cv.Mat(),y=new cv.Mat();cv.dilate(x,bg,ker);cv.medianBlur(bg,bg,41);cv.divide(x,bg,y,255);res.push_back(y);x.delete();bg.delete();}
+    cv.merge(res,dst);cv.imshow(o,dst);[src,dst,a,b,M,ch,res,ker].forEach(function(m){m.delete();});
+  }else{o.width=W;o.height=H;var g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+    var k=Math.min(W/c.width,H/c.height);g.drawImage(c,(W-c.width*k)/2,(H-c.height*k)/2,c.width*k,c.height*k);}
+  return {kind:'img',url:o.toDataURL('image/jpeg',0.72),land:land,rot:0};
+}
+$('ok').addEventListener('click',function(){if(cur)finish(warp(false));});
+$('full').addEventListener('click',function(){if(cur)finish(warp(true));});
+$('cancel').addEventListener('click',function(){$('edit').hidden=true;cur=null;$('msg').hidden=true;next();});
+function addPdf(f){
+  msg('讀取 PDF 中…','');
+  return Promise.all([f.arrayBuffer(),pdfLib()]).then(function(a){
+    return a[1].PDFDocument.load(a[0],{ignoreEncryption:true}).then(function(doc){
+      pages.push({kind:'pdf',buf:a[0],n:doc.getPageCount(),name:f.name});render();msg('已加入 PDF：'+esc(f.name)+'（'+doc.getPageCount()+' 頁）。','');
+    });
+  }).catch(function(){msg('這個 PDF 讀取失敗（可能有密碼保護），請改用拍照或回覆申辦文件那封信附上檔案。','err');});
+}
+function total(){return pages.reduce(function(s,p){return s+(p.kind==='pdf'?p.n:1);},0);}
+function render(){
+  var box=$('pages');box.innerHTML='';
+  pages.forEach(function(p,i){
+    var el=document.createElement('div');el.className='up-pg';
+    el.innerHTML='<div class="im">'+(p.kind==='img'?'<img alt="" src="'+p.url+'" style="transform:rotate('+p.rot+'deg)">':'<span class="pdf">PDF<br>'+p.n+' 頁</span>')+'</div>'+
+      '<span>第 '+(i+1)+' 項</span><span class="bt">'+(p.kind==='img'?'<button type="button" class="rot">旋轉</button>':'')+(i?'<button type="button" class="up">前移</button>':'')+'<button type="button" class="del">刪除</button></span>';
+    var b=function(cls,fn){var x=el.querySelector('.'+cls);if(x)x.addEventListener('click',fn);};
+    b('rot',function(){p.rot=(p.rot+90)%360;render();});
+    b('up',function(){pages.splice(i-1,0,pages.splice(i,1)[0]);render();});
+    b('del',function(){pages.splice(i,1);render();});
+    box.appendChild(el);
+  });
+  $('count').textContent='（共 '+total()+' 頁）';$('list').hidden=!pages.length;
+}
+function rotUrl(p){ // 旋轉後重畫成新的 JPEG
+  if(!p.rot)return Promise.resolve({url:p.url,land:p.land});
+  return new Promise(function(ok){var im=new Image();im.onload=function(){
+    var c=document.createElement('canvas'),q=p.rot%180!==0;c.width=q?im.height:im.width;c.height=q?im.width:im.height;
+    var g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(p.rot*Math.PI/180);g.drawImage(im,-im.width/2,-im.height/2);
+    ok({url:c.toDataURL('image/jpeg',0.72),land:c.width>c.height});};im.src=p.url;});
+}
+function b64(bytes){var s='',n=0x8000;for(var i=0;i<bytes.length;i+=n)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+n));return btoa(s);}
+$('send').addEventListener('click',function(){
+  if(busy||!pages.length)return;busy=true;$('send').disabled=true;msg('合併成 PDF 中…','');
+  pdfLib().then(function(L){
+    return L.PDFDocument.create().then(function(out){
+      var chain=Promise.resolve();
+      pages.forEach(function(p){chain=chain.then(function(){
+        if(p.kind==='pdf')return L.PDFDocument.load(p.buf,{ignoreEncryption:true}).then(function(d){return out.copyPages(d,d.getPageIndices());}).then(function(ps){ps.forEach(function(x){out.addPage(x);});});
+        return rotUrl(p).then(function(r){return out.embedJpg(r.url).then(function(j){var s=r.land?[A4[1],A4[0]]:A4;out.addPage(s).drawImage(j,{x:0,y:0,width:s[0],height:s[1]});});});
+      });});
+      return chain.then(function(){out.setTitle('旅平卡申辦文件回傳');return out.save();});
+    });
+  }).then(function(bytes){
+    if(bytes.length>MAXB)throw {user:'檔案超過 20MB，請刪掉重複的頁面，或分兩次上傳。'};
+    msg('上傳中（'+(bytes.length/1048576).toFixed(1)+' MB），請不要關閉頁面…','');
+    return post({action:'tupload',t:T,pdf:b64(bytes),pages:out_n()},180000);
+  }).then(function(r){
+    if(!r||r.ok!==true)throw {user:(r&&r.msg)||'上傳失敗，請稍後再試。'};
+    $('main').hidden=true;$('msg').hidden=true;$('done').hidden=false;try{$('done').scrollIntoView({block:'center'});}catch(e){}
+  }).catch(function(e){busy=false;$('send').disabled=false;
+    msg(esc(e&&e.user?e.user:'無法確認是否上傳成功。請稍後再試，或直接回覆申辦文件那封信附上檔案。'),'err');});
+});
+function out_n(){return total();}
+})();
+</script>
+</body>
+</html>
