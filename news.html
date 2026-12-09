@@ -204,5 +204,35 @@ ps.forEach(function(p){var t=p.textContent.toLowerCase(),ok=(!v||(p.getAttribute
 var e=document.querySelector('.empty');if(e)e.hidden=n>0;}
 cs.forEach(function(b){b.addEventListener('click',function(){cs.forEach(function(x){x.classList.toggle('on',x===b);});v=b.getAttribute('data-v');run();});});
 ss.forEach(function(x){x.addEventListener('change',run);});if(q)q.addEventListener('input',run);})();</script>
+<style id="fl-css">.fl-apply{position:fixed;right:20px;z-index:60;display:flex;align-items:center;gap:6px;background:#D4A955;color:#1F2A37;font-weight:700;font-size:15px;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(31,42,55,.22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fl-apply.show{opacity:1;transform:none;pointer-events:auto}
+.fl-apply:hover{color:#1F2A37;background:#E0B866}
+.fl-apply svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.fl-apply,.fl-top,.fl-col *{transition:none!important}}
+
+.fl-col{position:fixed;right:20px;bottom:24px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fl-col .fb{width:48px;height:48px;border-radius:50%;border:0;background:#1F3A5F;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:inherit;font-size:11px;line-height:1.1;cursor:pointer;box-shadow:0 6px 18px rgba(31,42,55,.25);text-decoration:none;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fl-col.show .fb{opacity:1;transform:none;pointer-events:auto}
+.fl-col .fb:hover{background:#2A4C78;color:#fff}
+.fl-col .fb svg{width:18px;height:18px}
+.fl-menu{background:#fff;border:1px solid #E4DED2;border-top:3px solid #B8893B;border-radius:8px;box-shadow:0 10px 28px rgba(31,42,55,.18);padding:8px 0;min-width:168px;display:none}
+.fl-menu.open{display:block}
+.fl-menu a{display:block;padding:9px 20px;text-decoration:none;color:#3A4555;font-size:15px;white-space:nowrap}
+.fl-menu a.on{color:#1F3A5F;font-weight:700;border-left:3px solid #B8893B;padding-left:17px}
+.fl-menu a:hover{background:#F7F5F0}
+.fl-apply{bottom:144px}
+@media (max-width:700px){.fl-col{right:14px;bottom:16px}.fl-apply{right:14px;bottom:134px}}
+
+@media (min-width:701px){
+header{position:sticky;top:0;z-index:50;transition:box-shadow .2s}
+header.mini{box-shadow:0 2px 12px rgba(31,42,55,.10)}
+header .in{transition:padding .2s}
+header.mini .in{padding-top:10px;padding-bottom:10px}
+header.mini .brand b{font-size:20px}
+:target,[id]{scroll-margin-top:88px}
+.fl-col{display:none!important}
+.fl-apply{bottom:24px}
+}</style>
+<script id="fl-js">(function(){var h=document.querySelector('header');if(!h)return;var n=h.querySelector('nav'),o=n&&n.querySelector('.on'),c=0;function f(){var m=scrollY>60;h.classList.toggle('mini',m);if(m&&!c&&o&&n.scrollWidth>n.clientWidth){n.scrollLeft=o.offsetLeft-n.offsetLeft-(n.clientWidth-o.offsetWidth)/2;c=1}}addEventListener('scroll',f,{passive:true});f();})();(function(){var n=document.querySelector('header nav');if(!n)return;var c=document.createElement('div');c.className='fl-col';c.innerHTML='<div class="fl-menu" id="fl-menu" role="menu"></div><button type="button" class="fb" aria-label="開啟選單" aria-expanded="false" aria-controls="fl-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>選單</span></button><a href="#" class="fb" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>頂端</span></a>';var m=c.firstChild;m.innerHTML=n.innerHTML;document.body.appendChild(c);var b=c.children[1],t=c.children[2];b.onclick=function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};document.addEventListener('click',function(e){if(!m.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});t.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})};function f(){var s=scrollY>400;c.classList.toggle('show',s);if(!s)m.classList.remove('open')}addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
